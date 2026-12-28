@@ -73,6 +73,7 @@ The updated board is saved to LocalStorage after a game is moved.
 - Responsive web design
 - Debugging and testing JavaScript functionality
 - Improving user interface design
+- Handling dragstart, dragend, dragover, dragleave and drop events
 
 ## 📷 Screenshot
 
