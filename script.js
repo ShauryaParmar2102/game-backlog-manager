@@ -80,7 +80,7 @@ function updateEmptyMessage(column) {
 }
 
 // ========================================
-// DRAG AND DROP FUNCTIONALITY
+// DRAG AND DROP - EXISTING GAME CARDS
 // ========================================
 
 // Select all game cards and loop through each one
@@ -103,6 +103,10 @@ document.querySelectorAll(".game-card").forEach((card) => {
     });
 
 });
+
+// ========================================
+// DRAG AND DROP - GAME COLUMNS
+// ========================================
 
 // Select all game card columns and loop through each one
 document.querySelectorAll(".game-cards").forEach((column) => {
@@ -249,8 +253,10 @@ card.querySelector(".card-title").textContent = title;
             saveBoard();
         });
 
-                card.addEventListener("dragstart", (e) => {
-            // Add the "dragging" class to the card being dragged
+        // Enable drag and drop for newly created game cards
+            card.addEventListener("dragstart", (e) => {
+
+        // Add the "dragging" class to the card being dragged
             e.currentTarget.classList.add("dragging");
         });
 

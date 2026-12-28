@@ -446,3 +446,37 @@ button:focus-visible {
     background: #dc2626;
     color: white;
 }
+
+/* Mobile responsive layout */
+@media screen and (max-width: 768px) {
+
+    .game-board {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .game-column {
+        width: 100%;
+        min-width: 0;
+        min-height: 150px;
+        height: auto;
+    }
+
+    .game-input-fields {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #gameTitle,
+    #gameStatus,
+    #gamePriority,
+    #addGameBtn {
+        width: 100%;
+    }
+
+    .game-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
