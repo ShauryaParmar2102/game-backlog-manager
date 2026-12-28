@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Backlog Manager</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Dashboard Title -->
+        <h1 class="dashboard-title">
+            <i class="fa-solid fa-gamepad"></i>
+            Game Backlog Manager
+        </h1>
+
+        <!-- Game Input Container -->
+        <div class="game-input-container">
+
+            <div class="game-input-fields">
+
+                <!-- Enter game title -->
+                <input
+                    type="text"
+                    id="gameTitle"
+                    placeholder="Enter Game Title"
+                    aria-label="Game title"
+                >
+
+                <!-- Select game status -->
+                <select id="gameStatus" aria-label="Game status">
+                    <option value="1">Wishlist</option>
+                    <option value="2">Backlog</option>
+                    <option value="3">Currently Playing</option>
+                    <option value="4">On Hold</option>
+                    <option value="5">Completed</option>
+                </select>
+
+                <!-- Select game priority -->
+                <select id="gamePriority" aria-label="Game priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+
+                <!-- Add new game -->
+                <button id="addGameBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Game
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Game Board -->
+        <main class="game-board">
+
+            <!-- Column 1: Wishlist -->
+            <div class="game-column" data-id="1">
+
+                <div class="column-title">
+                    <h2>
+                        <i class="fa-solid fa-heart"></i>
+                        Wishlist
+                    </h2>
+
+                    <button class="add-card" aria-label="Add game to wishlist">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Wishlist Games -->
+                <div class="game-cards">
+                    <p class="empty-message">No games yet</p>
+                </div>
+
+            </div>
+
+            <!-- Column 2: Backlog -->
+            <div class="game-column" data-id="2">
+
+                <div class="column-title">
+                    <h2>
+                        <i class="fa-solid fa-list"></i>
+                        Backlog
+                    </h2>
+
+                    <button class="add-card" aria-label="Add game to backlog">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Backlog Games -->
+                <div class="game-cards">
+                    <p class="empty-message">No games yet</p>
+                </div>
+
+            </div>
+
+            <!-- Column 3: Currently Playing -->
+            <div class="game-column" data-id="3">
+
+                <div class="column-title">
+                    <h2>
+                        <i class="fa-solid fa-gamepad"></i>
+                        Currently Playing
+                    </h2>
+
+                    <button class="add-card" aria-label="Add currently playing game">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Currently Playing Games -->
+                <div class="game-cards">
+                    <p class="empty-message">No games yet</p>
+                </div>
+
+            </div>
+
+            <!-- Column 4: On Hold -->
+            <div class="game-column" data-id="4">
+
+                <div class="column-title">
+                    <h2>
+                        <i class="fa-solid fa-pause"></i>
+                        On Hold
+                    </h2>
+
+                    <button class="add-card" aria-label="Add game on hold">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- On Hold Games -->
+                <div class="game-cards">
+                    <p class="empty-message">No games yet</p>
+                </div>
+
+            </div>
+
+            <!-- Column 5: Completed -->
+            <div class="game-column" data-id="5">
+
+                <div class="column-title">
+                    <h2>
+                        <i class="fa-solid fa-trophy"></i>
+                        Completed
+                    </h2>
+
+                    <button class="add-card" aria-label="Add completed game">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Completed Games -->
+                <div class="game-cards">
+                    <p class="empty-message">No games yet</p>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

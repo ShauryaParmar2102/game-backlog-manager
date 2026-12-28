@@ -1,0 +1,448 @@
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Page Background */
+body {
+    height: 100vh;
+    background: #0f172a;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Empty Column Message */
+.empty-message {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 20px;
+}
+
+/* Main Application Container */
+.app {
+    display: flex;
+    flex-direction: column;
+    max-width: 1600px;
+    margin: 0 auto;
+    height: 100%;
+    border: 2px solid #334155;
+    border-radius: 12px;
+    padding: 16px;
+    background: #111827;
+}
+
+/* Dashboard Title */
+.dashboard-title {
+    text-align: center;
+    color: white;
+    font-size: 28px;
+    margin-bottom: 16px;
+}
+
+.dashboard-title i {
+    color: #8b5cf6;
+    margin-right: 8px;
+}
+
+/* Game Input Container */
+.game-input-container {
+    background: #1e293b;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+/* Game Input Fields */
+.game-input-fields {
+    display: flex;
+    gap: 12px;
+}
+
+.game-input-fields input,
+.game-input-fields select {
+    padding: 8px 12px;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #0f172a;
+    color: white;
+}
+
+.game-input-fields input {
+    flex: 1;
+    min-width: 0;
+}
+
+.game-input-fields input::placeholder {
+    color: #94a3b8;
+}
+
+.game-input-fields input:focus,
+.game-input-fields select:focus {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+}
+
+/* Add Game Button */
+#addGameBtn {
+    padding: 10px 20px;
+    background: #7c3aed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+#addGameBtn:hover {
+    background: #6d28d9;
+}
+
+/* Game Board */
+.game-board {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 16px;
+    width: 100%;
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Game Column Layout */
+.game-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 12px;
+    flex: 1;
+    min-width: 220px;
+    max-height: 100%;
+    border-top: 4px solid #475569;
+}
+
+/* Individual Column Colours */
+
+/* Wishlist */
+.game-column[data-id="1"] {
+    border-top-color: #ec4899;
+}
+
+/* Backlog */
+.game-column[data-id="2"] {
+    border-top-color: #3b82f6;
+}
+
+/* Currently Playing */
+.game-column[data-id="3"] {
+    border-top-color: #8b5cf6;
+}
+
+/* On Hold */
+.game-column[data-id="4"] {
+    border-top-color: #f59e0b;
+}
+
+/* Completed */
+.game-column[data-id="5"] {
+    border-top-color: #22c55e;
+}
+
+/* Column Title */
+.column-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.column-title h2 {
+    font-size: 15px;
+    color: #f1f5f9;
+    font-weight: 600;
+}
+
+.column-title h2 i {
+    margin-right: 5px;
+}
+
+/* Add Card Button */
+.add-card {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.add-card:hover {
+    color: white;
+}
+
+/* Game Cards Container */
+.game-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    padding-right: 4px;
+    border-radius: 8px;
+}
+
+/* Drag and Drop Hover Effect */
+.game-cards.cards-hover {
+    background: #334155;
+}
+
+/* Individual Game Card */
+.game-card {
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: grab;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s ease;
+}
+
+.game-card:hover {
+    background: #3f4f65;
+}
+
+/* Game Card Title */
+.card-title {
+    font-size: 14px;
+    color: #f1f5f9;
+    overflow-wrap: anywhere;
+}
+
+/* Card Footer */
+.card-infos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 4px;
+}
+
+/* Card Icons */
+.card-icons {
+    display: flex;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+.card-icons p {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Avatar Styling */
+.user img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Dragging Effect */
+.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+}
+
+/* Priority Badges */
+.badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/*
+    Priority Colour Key:
+    Green (#15803d) - Low Priority
+    Amber (#f59e0b) - Medium Priority
+    Red   (#dc2626) - High Priority
+*/
+
+/* Low Priority */
+.badge.low {
+    background: #15803d;
+    color: white;
+}
+
+/* Medium Priority */
+.badge.medium {
+    background: #f59e0b;
+    color: #111827;
+}
+
+/* High Priority */
+.badge.high {
+    background: #dc2626;
+    color: white;
+}
+
+/* Keyboard Accessibility */
+button:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+/* Custom Scrollbars */
+.game-board,
+.game-cards {
+    scrollbar-width: thin;
+    scrollbar-color: #475569 #1e293b;
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+
+    body {
+        height: auto;
+        min-height: 100vh;
+        padding: 10px;
+        overflow: auto;
+    }
+
+    .app {
+        height: auto;
+        padding: 10px;
+    }
+
+    .dashboard-title {
+        font-size: 22px;
+    }
+
+    /* Stack Game Input Fields */
+    .game-input-fields {
+        flex-direction: column;
+    }
+
+    .game-input-fields input,
+    .game-input-fields select,
+    #addGameBtn {
+        width: 100%;
+    }
+
+    /* Stack Game Columns Vertically */
+    .game-board {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .game-column {
+        width: 100%;
+        min-width: 0;
+        min-height: 180px;
+        max-height: none;
+        flex: none;
+    }
+
+    .game-cards {
+        overflow: visible;
+    }
+}
+
+.game-card {
+    background: #334155;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    padding: 14px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.game-card:hover {
+    background: #3b4b60;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.card-infos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #475569;
+    padding-top: 12px;
+}
+
+.card-icons,
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.drag-icon {
+    color: #94a3b8;
+    cursor: grab;
+}
+
+.edit-card,
+.delete-card {
+    border: none;
+    background: #475569;
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.edit-card {
+    color: #93c5fd;
+}
+
+.delete-card {
+    color: #fca5a5;
+}
+
+.edit-card:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.delete-card:hover {
+    background: #dc2626;
+    color: white;
+}
