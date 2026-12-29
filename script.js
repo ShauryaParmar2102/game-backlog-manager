@@ -238,6 +238,10 @@ card.innerHTML = `
     </div>
 `;
 
+// ========================================
+// NEW GAME CARD EVENT HANDLERS
+// ========================================
+
 card.querySelector(".card-title").textContent = title;
 
     // Find the delete button inside the newly created card
@@ -283,6 +287,10 @@ card.querySelector(".card-title").textContent = title;
         // Clear the task title input after adding the card
         document.getElementById("gameTitle").value = "";
 });
+
+// ========================================
+// EDIT GAME FUNCTIONALITY
+// ========================================
 
 // Run when an edit button is clicked
 document.addEventListener("click", (e) => {
