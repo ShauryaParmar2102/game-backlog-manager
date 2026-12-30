@@ -46,14 +46,24 @@ document.querySelectorAll(".game-cards").forEach((column) => {
     updateEmptyMessage(column);
 });
 
-// Update the "No games yet" message
+// ========================================
+// EMPTY MESSAGES AND GAME COUNTERS
+// ========================================
+
 function updateEmptyMessage(column) {
 
     // Find the empty message in the column
     let message = column.querySelector(".empty-message");
 
-    // Find all task cards in the column
+    // Find all game cards in the column
     const cards = column.querySelectorAll(".game-card");
+
+    // Find the game counter in the parent column
+    const counter = column.closest(".game-column")
+        .querySelector(".game-count");
+
+    // Update the counter with the number of games
+    counter.textContent = cards.length;
 
     // If there are no cards
     if (cards.length === 0) {
@@ -247,15 +257,20 @@ card.querySelector(".card-title").textContent = title;
     // Find the delete button inside the newly created card
         const deleteButton = card.querySelector(".delete-card");
 
-        // Run when the new card's delete button is clicked
         deleteButton.addEventListener("click", () => {
 
-            // Delete the new card
-            card.remove();
+        // Remember the parent column
+        const parentColumn = card.parentElement;
 
-            // Save board after deleting
-            saveBoard();
-        });
+        // Delete the new card
+        card.remove();
+
+        // Update the empty message and game counter
+        updateEmptyMessage(parentColumn);
+
+        // Save board after deleting
+        saveBoard();
+    });
 
         // Enable drag and drop for newly created game cards
             card.addEventListener("dragstart", (e) => {

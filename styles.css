@@ -480,3 +480,23 @@ button:focus-visible {
         box-sizing: border-box;
     }
 }
+
+/* ========================================
+   GAME COLUMN COUNTERS
+======================================== */
+
+.game-count {
+    background-color: #334155;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
